@@ -11,7 +11,6 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.net.toUri
-import java.util.Locale
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -29,11 +28,6 @@ object ShellStatus {
             ) == PackageManager.PERMISSION_GRANTED
         }
         return true
-    }
-
-    fun canInstallPackages(context: Context): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return true
-        return runCatching { context.packageManager.canRequestPackageInstalls() }.getOrDefault(false)
     }
 
     fun currentVersionCode(context: Context): Long = runCatching {
@@ -54,20 +48,6 @@ object ShellStatus {
             (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) ||
                 Build.VERSION.SDK_INT < Build.VERSION_CODES.P)
     }.getOrDefault(true)
-
-    fun formatByteSize(bytes: Long): String {
-        if (bytes <= 0L) return "0 B"
-        val kb = bytes / 1024.0
-        if (kb < 1.0) return "$bytes B"
-        val mb = kb / 1024.0
-        if (mb < 1.0) return String.format(Locale.US, "%.1f KB", kb)
-        val gb = mb / 1024.0
-        if (gb < 1.0) return String.format(Locale.US, "%.1f MB", mb)
-        return String.format(Locale.US, "%.2f GB", gb)
-    }
-
-    fun formatSpeed(bytesPerSec: Long): String =
-        "${formatByteSize(bytesPerSec.coerceAtLeast(0L))}/s"
 }
 
 internal object AppOrigin {

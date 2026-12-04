@@ -123,7 +123,6 @@ class AppSettingsActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         syncReminderState()
-        updateManager.refreshInstallPermissionState()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

@@ -236,8 +236,6 @@ class MainActivity : TauriActivity() {
         applyHighRefreshRate()
         restoreSystemBars()
 
-        updateManager.refreshInstallPermissionState()
-
         val appContext = applicationContext
         ShellExecutors.io.execute {
             CourseNotificationManager.refreshSchedulesIfNeeded(appContext)

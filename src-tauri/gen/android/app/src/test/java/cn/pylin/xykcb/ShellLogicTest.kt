@@ -82,16 +82,6 @@ class ShellLogicTest {
     }
 
     @Test
-    fun formatsByteSizesAndTransferSpeeds() {
-        assertEquals("0 B", ShellStatus.formatByteSize(0L))
-        assertEquals("512 B", ShellStatus.formatByteSize(512L))
-        assertEquals("1.5 KB", ShellStatus.formatByteSize(1536L))
-        assertEquals("2.0 MB", ShellStatus.formatByteSize(2L * 1024L * 1024L))
-        assertEquals("0 B/s", ShellStatus.formatSpeed(-100L))
-        assertEquals("1.5 KB/s", ShellStatus.formatSpeed(1536L))
-    }
-
-    @Test
     fun identifiesPrimaryRootsAndMimEs() {
         assertTrue(WebBackRules.isPrimaryRootUrl("https://xykcb.pylin.cn/"))
         assertTrue(WebBackRules.isPrimaryRootUrl("https://xykcb.pylin.cn/schedule"))

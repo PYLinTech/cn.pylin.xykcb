@@ -7,12 +7,9 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import android.os.SystemClock
-import android.provider.Settings
 import androidx.annotation.StringRes
 import androidx.core.content.FileProvider
 import androidx.core.content.pm.PackageInfoCompat
-import androidx.core.net.toUri
 import cn.pylin.xykcb.ui.components.AppToastTone
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -31,23 +28,17 @@ sealed interface UpdateUiState {
     data class Available(
         val config: UpdateConfig,
         val hasPartial: Boolean,
-        val hasVerifiedApk: Boolean,
     ) : UpdateUiState
 
     data class Downloading(
         val config: UpdateConfig,
         val progress: Int,
-        val downloadedBytes: Long,
-        val totalBytes: Long,
-        val speedBytesPerSec: Long,
         val indeterminate: Boolean,
     ) : UpdateUiState
 
     data class Paused(
         val config: UpdateConfig,
         val progress: Int,
-        val downloadedBytes: Long,
-        val totalBytes: Long,
     ) : UpdateUiState
 
     data class Verifying(val config: UpdateConfig) : UpdateUiState
@@ -55,7 +46,6 @@ sealed interface UpdateUiState {
     data class ReadyToInstall(
         val config: UpdateConfig,
         val apkPath: String,
-        val needsInstallPermission: Boolean,
     ) : UpdateUiState
 
     data class Error(
@@ -81,7 +71,6 @@ class UpdateManager(
     private var checking = false
     private var downloading = false
     private var downloadThread: Thread? = null
-    private var pendingInstallAfterPermission = false
 
     @Volatile private var pauseRequested = false
     @Volatile private var dismissedByUser = false
@@ -113,20 +102,17 @@ class UpdateManager(
                 val config = fetchConfig(language)
                 val currentCode = ShellStatus.currentVersionCode(activity)
                 var hasPartial = false
-                var hasVerifiedApk = false
                 if (config.versionCode > currentCode) {
                     cleanupStaleVersionFiles(config.versionCode)
                     hasPartial = partFile(config).length() > 0L
-                    val existingApk = finalApkFile(config)
-                    hasVerifiedApk = existingApk.isFile && isPackageValid(config, existingApk)
                 }
-                Triple(config, hasPartial, hasVerifiedApk)
+                Pair(config, hasPartial)
             }
             handler.post {
                 checking = false
                 if (!canUseUi()) return@post
-                result.onSuccess { (config, hasPartial, hasVerifiedApk) ->
-                    handleConfig(config, manual, hasPartial, hasVerifiedApk)
+                result.onSuccess { (config, hasPartial) ->
+                    handleConfig(config, manual, hasPartial)
                 }.onFailure {
                     if (_uiState.value is UpdateUiState.Checking) {
                         _uiState.value = UpdateUiState.Idle
@@ -146,13 +132,9 @@ class UpdateManager(
         downloading = true
         pauseRequested = false
         dismissedByUser = false
-        val existingPartial = partFile(config).takeIf { it.isFile }?.length() ?: 0L
         _uiState.value = UpdateUiState.Downloading(
             config = config,
             progress = 0,
-            downloadedBytes = existingPartial,
-            totalBytes = -1L,
-            speedBytesPerSec = 0L,
             indeterminate = true,
         )
         downloadThread = Thread { downloadApk(config) }.also { it.start() }
@@ -180,33 +162,22 @@ class UpdateManager(
             pauseRequested = true
             disconnectActiveConnection()
         }
-        pendingInstallAfterPermission = false
         _uiState.value = UpdateUiState.Idle
     }
 
-    fun ignoreVersion(config: UpdateConfig, showFeedback: Boolean = true) {
+    fun ignoreVersion(config: UpdateConfig) {
         if (config.force) return
         ShellPrefs.setIgnoredVersionCode(activity, config.versionCode)
-        pendingInstallAfterPermission = false
         _uiState.value = UpdateUiState.Idle
-        if (showFeedback) emitMessage(R.string.update_ignored_toast, AppToastTone.INFO)
     }
 
     fun installVerifiedApk(config: UpdateConfig, apkPath: String) {
         if (!canUseUi()) return
         val file = File(apkPath)
         if (!file.isFile) {
-            pendingInstallAfterPermission = false
             _uiState.value = UpdateUiState.Error(config, R.string.update_invalid_apk, canResume = false)
             return
         }
-        if (!ShellStatus.canInstallPackages(activity)) {
-            pendingInstallAfterPermission = true
-            _uiState.value = UpdateUiState.ReadyToInstall(config, apkPath, needsInstallPermission = true)
-            openUnknownSourcesSettings()
-            return
-        }
-        pendingInstallAfterPermission = false
         try {
             val uri = FileProvider.getUriForFile(
                 activity,
@@ -226,22 +197,9 @@ class UpdateManager(
         }
     }
 
-    fun refreshInstallPermissionState() {
-        val state = _uiState.value as? UpdateUiState.ReadyToInstall ?: return
-        val needsPerm = !ShellStatus.canInstallPackages(activity)
-        if (state.needsInstallPermission != needsPerm) {
-            _uiState.value = state.copy(needsInstallPermission = needsPerm)
-            if (!needsPerm && pendingInstallAfterPermission) {
-                pendingInstallAfterPermission = false
-                installVerifiedApk(state.config, state.apkPath)
-            }
-        }
-    }
-
     fun release() {
         released = true
         pauseRequested = true
-        pendingInstallAfterPermission = false
         handler.removeCallbacksAndMessages(null)
         disconnectActiveConnection()
         downloadThread?.interrupt()
@@ -273,7 +231,6 @@ class UpdateManager(
         config: UpdateConfig,
         manual: Boolean,
         hasPartial: Boolean,
-        hasVerifiedApk: Boolean,
     ) {
         if (!canUseUi()) return
         val currentCode = ShellStatus.currentVersionCode(activity)
@@ -290,7 +247,6 @@ class UpdateManager(
         _uiState.value = UpdateUiState.Available(
             config = config,
             hasPartial = hasPartial,
-            hasVerifiedApk = hasVerifiedApk,
         )
     }
 
@@ -367,9 +323,6 @@ class UpdateManager(
                             _uiState.value = UpdateUiState.Downloading(
                                 config = config,
                                 progress = initialPercent,
-                                downloadedBytes = startAt,
-                                totalBytes = total,
-                                speedBytesPerSec = 0L,
                                 indeterminate = total <= 0L,
                             )
                         }
@@ -379,10 +332,6 @@ class UpdateManager(
                         if (startAt == 0L) file.setLength(0L)
                         file.seek(startAt)
                         var written = startAt
-                        var sampleTime = SystemClock.elapsedRealtime()
-                        var sampleBytes = startAt
-                        var currentSpeed = 0L
-                        var lastUiPostAt = sampleTime
                         connection.inputStream.use { input ->
                             val buffer = ByteArray(64 * 1024)
                             while (true) {
@@ -392,39 +341,18 @@ class UpdateManager(
                                 file.write(buffer, 0, read)
                                 written += read
                                 lastWritten = written
-                                val now = SystemClock.elapsedRealtime()
-                                val elapsed = now - sampleTime
-                                if (elapsed >= SPEED_SAMPLE_MS) {
-                                    val deltaBytes = (written - sampleBytes).coerceAtLeast(0L)
-                                    val instant = deltaBytes * 1000L / elapsed
-                                    currentSpeed = if (currentSpeed == 0L) {
-                                        instant
-                                    } else {
-                                        (currentSpeed * 7L + instant * 3L) / 10L
-                                    }
-                                    sampleTime = now
-                                    sampleBytes = written
-                                }
-                                val percent = if (total > 0L) {
-                                    ((written * 100L) / total).toInt().coerceIn(0, 100)
-                                } else {
-                                    0
-                                }
-                                if (percent != lastPercent || now - lastUiPostAt >= UI_THROTTLE_MS) {
-                                    lastPercent = percent
-                                    lastUiPostAt = now
-                                    val snapshotWritten = written
-                                    val snapshotSpeed = currentSpeed
-                                    handler.post {
-                                        if (!released && downloading) {
-                                            _uiState.value = UpdateUiState.Downloading(
-                                                config = config,
-                                                progress = percent,
-                                                downloadedBytes = snapshotWritten,
-                                                totalBytes = total,
-                                                speedBytesPerSec = snapshotSpeed,
-                                                indeterminate = total <= 0L,
-                                            )
+                                if (total > 0L) {
+                                    val percent = ((written * 100L) / total).toInt().coerceIn(0, 100)
+                                    if (percent != lastPercent) {
+                                        lastPercent = percent
+                                        handler.post {
+                                            if (!released && downloading) {
+                                                _uiState.value = UpdateUiState.Downloading(
+                                                    config = config,
+                                                    progress = percent,
+                                                    indeterminate = false,
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -464,7 +392,7 @@ class UpdateManager(
             }
             finishVerifiedDownload(config, finalFile)
         } catch (_: PauseDownload) {
-            postPausedState(config, lastPercent, lastWritten, lastTotal)
+            postPausedState(config, lastPercent)
         } catch (_: ChecksumMismatch) {
             handler.post {
                 downloading = false
@@ -481,7 +409,7 @@ class UpdateManager(
             }
         } catch (_: Exception) {
             if (released || pauseRequested || activity.isFinishing) {
-                postPausedState(config, lastPercent, lastWritten, lastTotal)
+                postPausedState(config, lastPercent)
             } else {
                 handler.post {
                     downloading = false
@@ -500,8 +428,6 @@ class UpdateManager(
     private fun postPausedState(
         config: UpdateConfig,
         lastPercent: Int,
-        lastWritten: Long,
-        lastTotal: Long,
     ) {
         handler.post {
             downloading = false
@@ -512,8 +438,6 @@ class UpdateManager(
                     UpdateUiState.Paused(
                         config = config,
                         progress = lastPercent,
-                        downloadedBytes = lastWritten,
-                        totalBytes = lastTotal,
                     )
                 }
             }
@@ -524,27 +448,11 @@ class UpdateManager(
         handler.post {
             downloading = false
             if (!canUseUi()) return@post
-            val needsPermission = !ShellStatus.canInstallPackages(activity)
             _uiState.value = UpdateUiState.ReadyToInstall(
                 config = config,
                 apkPath = apkFile.absolutePath,
-                needsInstallPermission = needsPermission,
             )
-            if (!needsPermission) {
-                installVerifiedApk(config, apkFile.absolutePath)
-            }
-        }
-    }
-
-    private fun openUnknownSourcesSettings() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-        val intent = Intent(
-            Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-            "package:${activity.packageName}".toUri(),
-        )
-        runCatching { activity.startActivity(intent) }.onFailure {
-            pendingInstallAfterPermission = false
-            emitMessage(R.string.settings_no_system_page, AppToastTone.ERROR)
+            installVerifiedApk(config, apkFile.absolutePath)
         }
     }
 
@@ -738,8 +646,6 @@ class UpdateManager(
 
     private companion object {
         const val UPDATES_DIR = "updates"
-        const val SPEED_SAMPLE_MS = 350L
-        const val UI_THROTTLE_MS = 250L
         val REDIRECT_CODES = setOf(301, 302, 303, 307, 308)
         val HEX_DIGITS = "0123456789abcdef".toCharArray()
         val ACTIVE_DOWNLOAD = AtomicBoolean(false)

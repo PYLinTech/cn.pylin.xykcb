@@ -22,10 +22,13 @@ WebView 启动时会自动注入 `window.XYKCBApp`（只读冻结对象）：
 - `window.XYKCBApp.checkUpdate()`: 触发检查应用更新
 - `window.XYKCBApp.getAppInfo()`: 返回 `{ platform, versionName, versionCode, packageName }`
 - `window.XYKCBApp.syncAppearance(themeMode, brandHex, language)`: 同步主题、品牌色与语言到原生壳与小组件
+- `window.XYKCBApp.joinQQGroup(groupKey, groupNumber)`: 唤起手机 QQ 加入指定群，未安装时复制群号并提示
 - `window.__xykcbHandleBack()`: 原生返回键优先交由 Web 端关闭弹窗/路由回退
 - `window.__xykcbShowExitHint(durationMs)`: 触发 Web 端“再按一次返回将退出”轻量提示
 
 ## 构建与测试
+
+应用版本名与版本号（`version` / `bundle.android.versionCode`）统一维护在 `src-tauri/tauri.conf.json` 中。
 
 ```bash
 export ANDROID_HOME="$HOME/Library/Android/sdk"
@@ -37,6 +40,6 @@ npm install
 # 构建 Release APK (arm64 + armv7)
 npx tauri android build --apk --target aarch64 armv7
 
-# 运行 Android JVM 单元测试
-cd src-tauri/gen/android && ./gradlew testArm64DebugUnitTest -x rustBuildArm64Debug
+# 运行 Android JVM 单元测试与 Lint
+cd src-tauri/gen/android && ./gradlew :app:testUniversalDebugUnitTest :app:lintUniversalDebug -x rustBuildArm64Debug -x rustBuildArmDebug
 ```

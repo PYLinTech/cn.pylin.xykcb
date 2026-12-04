@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -33,7 +32,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cn.pylin.xykcb.R
-import cn.pylin.xykcb.ShellStatus
 import cn.pylin.xykcb.UpdateConfig
 import cn.pylin.xykcb.UpdateManager
 import cn.pylin.xykcb.UpdateUiState
@@ -78,50 +76,15 @@ fun UpdateDialogHost(
                     tint = MaterialTheme.colorScheme.primary,
                 )
             }
-            Column(
+            Text(
+                text = context.getString(R.string.update_dialog_title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = context.getString(R.string.update_dialog_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (config.force) {
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(999.dp))
-                                .background(MaterialTheme.colorScheme.error.copy(alpha = 0.14f))
-                                .padding(horizontal = 8.dp, vertical = 2.dp),
-                        ) {
-                            Text(
-                                text = context.getString(R.string.update_force_badge),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.error,
-                            )
-                        }
-                    }
-                }
-                val versionTag = if (config.versionName.isNotBlank()) {
-                    context.getString(R.string.update_version_tag, config.versionName, config.versionCode)
-                } else {
-                    context.getString(R.string.update_version_code_tag, config.versionCode)
-                }
-                Text(
-                    text = versionTag,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Medium,
-                )
-            }
+            )
         }
 
         Surface(
@@ -166,11 +129,6 @@ fun UpdateDialogHost(
 
         when (state) {
             is UpdateUiState.Downloading -> {
-                val metrics = buildDownloadMetrics(
-                    downloadedBytes = state.downloadedBytes,
-                    totalBytes = state.totalBytes,
-                    speedBytesPerSec = state.speedBytesPerSec,
-                )
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -178,44 +136,26 @@ fun UpdateDialogHost(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = if (state.indeterminate) {
-                                context.getString(R.string.update_downloading)
-                            } else {
-                                context.getString(R.string.update_downloading_percent, state.progress)
-                            },
+                            text = context.getString(R.string.update_downloading),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Medium,
                         )
-                        if (metrics.isNotEmpty()) {
+                        if (!state.indeterminate) {
                             Text(
-                                text = metrics,
+                                text = context.getString(R.string.update_percent, state.progress),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }
-                    val progressMod = Modifier
-                        .fillMaxWidth()
-                        .height(6.dp)
-                        .clip(RoundedCornerShape(999.dp))
-                    if (state.indeterminate) {
-                        LinearProgressIndicator(modifier = progressMod)
-                    } else {
-                        LinearProgressIndicator(
-                            progress = { state.progress / 100f },
-                            modifier = progressMod,
-                        )
-                    }
+                    UpdateProgressBar(
+                        progress = if (state.indeterminate) null else state.progress / 100f,
+                    )
                 }
             }
 
             is UpdateUiState.Paused -> {
-                val metrics = buildDownloadMetrics(
-                    downloadedBytes = state.downloadedBytes,
-                    totalBytes = state.totalBytes,
-                    speedBytesPerSec = 0L,
-                )
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -227,21 +167,13 @@ fun UpdateDialogHost(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        if (metrics.isNotEmpty()) {
-                            Text(
-                                text = metrics,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
+                        Text(
+                            text = context.getString(R.string.update_percent, state.progress),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
-                    LinearProgressIndicator(
-                        progress = { state.progress / 100f },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(6.dp)
-                            .clip(RoundedCornerShape(999.dp)),
-                    )
+                    UpdateProgressBar(progress = state.progress / 100f)
                 }
             }
 
@@ -252,21 +184,12 @@ fun UpdateDialogHost(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    LinearProgressIndicator(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(6.dp)
-                            .clip(RoundedCornerShape(999.dp)),
-                    )
+                    UpdateProgressBar()
                 }
             }
 
             is UpdateUiState.ReadyToInstall -> {
-                val statusColor = if (state.needsInstallPermission) {
-                    MaterialTheme.colorScheme.error
-                } else {
-                    Color(0xFF16A34A)
-                }
+                val statusColor = Color(0xFF16A34A)
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -277,23 +200,13 @@ fun UpdateDialogHost(
                         .padding(horizontal = 12.dp, vertical = 9.dp),
                 ) {
                     Icon(
-                        imageVector = if (state.needsInstallPermission) {
-                            AppIcons.WarningFill
-                        } else {
-                            AppIcons.CheckCircleFill
-                        },
+                        imageVector = AppIcons.CheckCircleFill,
                         contentDescription = null,
                         tint = statusColor,
                         modifier = Modifier.size(18.dp),
                     )
                     Text(
-                        text = context.getString(
-                            if (state.needsInstallPermission) {
-                                R.string.update_permission_required
-                            } else {
-                                R.string.update_install_ready
-                            },
-                        ),
+                        text = context.getString(R.string.update_install_ready),
                         style = MaterialTheme.typography.bodySmall,
                         color = statusColor,
                     )
@@ -328,6 +241,33 @@ fun UpdateDialogHost(
         }
 
         UpdateDialogActions(state = state, config = config, manager = manager)
+    }
+}
+
+@Composable
+private fun UpdateProgressBar(progress: Float? = null) {
+    val modifier = Modifier
+        .fillMaxWidth()
+        .height(6.dp)
+        .clip(RoundedCornerShape(999.dp))
+    val color = MaterialTheme.colorScheme.primary
+    val trackColor = color.copy(alpha = 0.16f)
+    if (progress == null) {
+        LinearProgressIndicator(
+            modifier = modifier,
+            color = color,
+            trackColor = trackColor,
+            gapSize = 0.dp,
+        )
+    } else {
+        LinearProgressIndicator(
+            progress = { progress },
+            modifier = modifier,
+            color = color,
+            trackColor = trackColor,
+            gapSize = 0.dp,
+            drawStopIndicator = {},
+        )
     }
 }
 
@@ -374,10 +314,10 @@ private fun UpdateDialogActions(
     ) {
         when (state) {
             is UpdateUiState.Available -> {
-                val primaryLabel = when {
-                    state.hasVerifiedApk -> R.string.update_install
-                    state.hasPartial -> R.string.update_continue
-                    else -> R.string.update_now
+                val primaryLabel = if (state.hasPartial) {
+                    R.string.update_continue
+                } else {
+                    R.string.update_now
                 }
                 UpdatePrimaryButton(
                     text = context.getString(primaryLabel),
@@ -424,13 +364,8 @@ private fun UpdateDialogActions(
             }
 
             is UpdateUiState.ReadyToInstall -> {
-                val labelRes = if (state.needsInstallPermission) {
-                    R.string.update_grant_install
-                } else {
-                    R.string.update_install
-                }
                 UpdatePrimaryButton(
-                    text = context.getString(labelRes),
+                    text = context.getString(R.string.update_now),
                     onClick = { manager.installVerifiedApk(config, state.apkPath) },
                 )
                 UpdateLaterButton(force = config.force, onClick = { manager.dismissDialog() })
@@ -440,7 +375,7 @@ private fun UpdateDialogActions(
                 val labelRes = if (state.canResume) {
                     R.string.update_continue
                 } else {
-                    R.string.update_retry
+                    R.string.update_now
                 }
                 UpdatePrimaryButton(
                     text = context.getString(labelRes),
@@ -451,23 +386,5 @@ private fun UpdateDialogActions(
 
             UpdateUiState.Idle, UpdateUiState.Checking -> Unit
         }
-    }
-}
-
-private fun buildDownloadMetrics(
-    downloadedBytes: Long,
-    totalBytes: Long,
-    speedBytesPerSec: Long,
-): String {
-    if (downloadedBytes <= 0L && totalBytes <= 0L) return ""
-    val sizePart = if (totalBytes > 0L) {
-        "${ShellStatus.formatByteSize(downloadedBytes)} / ${ShellStatus.formatByteSize(totalBytes)}"
-    } else {
-        ShellStatus.formatByteSize(downloadedBytes)
-    }
-    return if (speedBytesPerSec > 0L) {
-        "$sizePart · ${ShellStatus.formatSpeed(speedBytesPerSec)}"
-    } else {
-        sizePart
     }
 }

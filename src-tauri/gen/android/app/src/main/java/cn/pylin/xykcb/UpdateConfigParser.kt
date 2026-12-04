@@ -5,7 +5,6 @@ import java.net.URI
 
 data class UpdateConfig(
     val versionCode: Long,
-    val versionName: String,
     val notes: String,
     val downloadUrl: String,
     val checksum: String?,
@@ -30,11 +29,6 @@ object UpdateConfigParser {
         )
         if (!isValidHttpsUrl(downloadUrl)) return null
 
-        val versionName = firstNonBlank(
-            json.optString("latestVersionName", ""),
-            json.optString("versionName", ""),
-        )
-
         val notes = resolveLocalizedNotes(json, language)
 
         val rawChecksum = firstNonBlank(
@@ -51,7 +45,6 @@ object UpdateConfigParser {
         val force = json.optBoolean("force", false)
         return UpdateConfig(
             versionCode = versionCode,
-            versionName = versionName,
             notes = notes,
             downloadUrl = downloadUrl,
             checksum = checksum,

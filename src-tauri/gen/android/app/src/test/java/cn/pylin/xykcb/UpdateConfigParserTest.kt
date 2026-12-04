@@ -24,7 +24,6 @@ class UpdateConfigParserTest {
         val zh = UpdateConfigParser.parse(raw, "zh-cn")
         assertNotNull(zh)
         assertEquals(26120201L, zh!!.versionCode)
-        assertEquals("5.1.0", zh.versionName)
         assertEquals("https://cdn.pylin.cn/xykcb-5.1.0.apk", zh.downloadUrl)
         assertEquals("中文更新说明", zh.notes)
         assertNull(zh.checksum)
