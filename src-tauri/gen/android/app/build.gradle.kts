@@ -1,4 +1,5 @@
 @file:Suppress("DEPRECATION")
+import groovy.json.JsonSlurper
 import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -15,6 +16,22 @@ val tauriProperties = Properties().apply {
         propFile.inputStream().use { load(it) }
     }
 }
+
+@Suppress("UNCHECKED_CAST")
+val tauriConfig = providers.fileContents(
+    layout.projectDirectory.file("../../../tauri.conf.json")
+).asText.orNull
+    ?.let { JsonSlurper().parseText(it) as? Map<String, Any?> }
+    .orEmpty()
+@Suppress("UNCHECKED_CAST")
+val tauriAndroidBundle = (tauriConfig["bundle"] as? Map<String, Any?>)
+    ?.get("android") as? Map<String, Any?>
+val appVersionName = (tauriConfig["version"] as? String)?.takeIf { it.isNotBlank() }
+    ?: tauriProperties.getProperty("tauri.android.versionName")
+    ?: error("Missing version in tauri.conf.json")
+val appVersionCode = (tauriAndroidBundle?.get("versionCode") as? Number)?.toInt()
+    ?: tauriProperties.getProperty("tauri.android.versionCode")?.toIntOrNull()
+    ?: error("Missing bundle.android.versionCode in tauri.conf.json")
 
 val releaseKeystoreProperties = Properties().apply {
     val propFile = file("keystore.properties")
@@ -35,8 +52,8 @@ android {
         applicationId = "cn.pylin.xykcb"
         minSdk = 24
         targetSdk = 36
-        versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
-        versionName = tauriProperties.getProperty("tauri.android.versionName", "5.0.2")
+        versionCode = appVersionCode
+        versionName = appVersionName
         buildConfigField("String", "APP_URL", "\"https://xykcb.pylin.cn/\"")
         buildConfigField("String", "UPDATE_API_URL", "\"https://api.pylin.cn/xykcb_config.json\"")
         ndk {

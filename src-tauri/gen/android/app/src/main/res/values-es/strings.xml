@@ -7,6 +7,7 @@
     <string name="toast_download_failed">No se pudo iniciar la descarga</string>
     <string name="toast_storage_permission">Se requiere permiso de almacenamiento para guardar archivos</string>
     <string name="toast_external_app_unavailable">No se encontró ninguna app para abrir este enlace</string>
+    <string name="toast_qq_jump_failed_copied">No se pudo abrir QQ. Número de grupo copiado.</string>
     <string name="notification_channel_name">Recordatorios de clase</string>
     <string name="notification_daily_channel_name">Clases de mañana</string>
 

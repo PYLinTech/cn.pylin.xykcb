@@ -1,6 +1,9 @@
 package cn.pylin.xykcb
 
 import android.annotation.SuppressLint
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Intent
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -16,6 +19,22 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+
+internal object QqGroupLinks {
+    private val GROUP_KEY_RE = Regex("^[A-Za-z0-9_-]{8,128}$")
+    private val GROUP_NUMBER_RE = Regex("^\\d{5,20}$")
+
+    fun buildJoinUrl(rawKey: String?): String? {
+        val key = rawKey?.trim().orEmpty()
+        if (!GROUP_KEY_RE.matches(key)) return null
+        return "mqqopensdkapi://bizAgent/qm/qr?url=http%3A%2F%2Fqm.qq.com%2Fcgi-bin%2Fqm%2Fqr%3Ffrom%3Dapp%26p%3Dandroid%26jump_from%3Dwebapi%26k%3D$key"
+    }
+
+    fun sanitizeGroupNumber(rawNumber: String?): String? {
+        val number = rawNumber?.trim().orEmpty()
+        return number.takeIf { GROUP_NUMBER_RE.matches(it) }
+    }
+}
 
 class WebViewBridge(
     private val activity: MainActivity,
@@ -249,16 +268,34 @@ class WebViewBridge(
         }
     }
 
-    private fun showToast(resId: Int) {
-        showToastText(ShellPrefs.localizedContext(activity).getString(resId))
+    private fun showToast(resId: Int, tone: AppToastTone = AppToastTone.INFO) {
+        showToastText(ShellPrefs.localizedContext(activity).getString(resId), tone)
     }
 
-    private fun showToastText(text: String) {
+    private fun showToastText(text: String, tone: AppToastTone = AppToastTone.INFO) {
         mainHandler.post {
             if (!released && !activity.isFinishing && !activity.isDestroyed) {
-                onToast(text, AppToastTone.INFO)
+                onToast(text, tone)
             }
         }
+    }
+
+    private fun openQQGroup(joinUrl: String, groupNumber: String?) {
+        val intent = Intent(Intent.ACTION_VIEW, joinUrl.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val launched = runCatching { activity.startActivity(intent) }.isSuccess
+        if (launched) return
+        if (groupNumber != null) {
+            val copied = runCatching {
+                val clipboard = activity.getSystemService(ClipboardManager::class.java) ?: return@runCatching false
+                clipboard.setPrimaryClip(ClipData.newPlainText("QQ Group", groupNumber))
+                true
+            }.getOrDefault(false)
+            if (copied) {
+                showToast(R.string.toast_qq_jump_failed_copied, AppToastTone.INFO)
+                return
+            }
+        }
+        showToast(R.string.toast_external_app_unavailable, AppToastTone.INFO)
     }
 
     private fun validToken(value: String): Boolean = value == token
@@ -278,6 +315,17 @@ class WebViewBridge(
             if (!validToken(token) || !isTrustedAppOrigin()) return false
             mainHandler.post {
                 if (!released && isTrustedAppOrigin()) onCheckUpdate()
+            }
+            return true
+        }
+
+        @JavascriptInterface
+        fun joinQQGroup(token: String, groupKey: String, groupNumber: String): Boolean {
+            if (!validToken(token) || !isTrustedAppOrigin()) return false
+            val joinUrl = QqGroupLinks.buildJoinUrl(groupKey) ?: return false
+            val sanitizedNumber = QqGroupLinks.sanitizeGroupNumber(groupNumber)
+            mainHandler.post {
+                if (!released && isTrustedAppOrigin()) openQQGroup(joinUrl, sanitizedNumber)
             }
             return true
         }
@@ -738,6 +786,13 @@ class WebViewBridge(
     },
     checkUpdate: function () {
       try { return native.checkUpdate(token) === true; } catch (_) { return false; }
+    },
+    joinQQGroup: function (groupKey, groupNumber) {
+      try {
+        return native.joinQQGroup(token, text(groupKey, 128), text(groupNumber, 32)) === true;
+      } catch (_) {
+        return false;
+      }
     },
     getAppInfo: function () {
       return {

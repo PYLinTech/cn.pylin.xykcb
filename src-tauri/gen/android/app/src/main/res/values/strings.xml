@@ -7,6 +7,7 @@
     <string name="toast_download_failed">无法开始下载</string>
     <string name="toast_storage_permission">需要存储权限才能保存文件，请在系统设置中允许</string>
     <string name="toast_external_app_unavailable">未找到可打开此链接的应用</string>
+    <string name="toast_qq_jump_failed_copied">未能跳转到 QQ，已复制群号到剪贴板</string>
     <string name="notification_channel_name">课程提醒</string>
     <string name="notification_daily_channel_name">明日课程提醒</string>
 

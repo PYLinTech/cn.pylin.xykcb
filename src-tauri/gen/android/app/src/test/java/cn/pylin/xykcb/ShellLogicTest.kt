@@ -109,4 +109,20 @@ class ShellLogicTest {
         assertEquals("image/png", DownloadNames.mime("qr.png", "image/png"))
         assertEquals("text/calendar", DownloadNames.mime("schedule.ics"))
     }
+
+    @Test
+    fun validatesAndBuildsQqGroupJoinLinks() {
+        val key = "5qSyFS9b8D1iglO-8U4LkXLX8DtMLVSj"
+        assertEquals(
+            "mqqopensdkapi://bizAgent/qm/qr?url=http%3A%2F%2Fqm.qq.com%2Fcgi-bin%2Fqm%2Fqr%3Ffrom%3Dapp%26p%3Dandroid%26jump_from%3Dwebapi%26k%3D$key",
+            QqGroupLinks.buildJoinUrl(" $key "),
+        )
+        assertNull(QqGroupLinks.buildJoinUrl(""))
+        assertNull(QqGroupLinks.buildJoinUrl("short"))
+        assertNull(QqGroupLinks.buildJoinUrl("bad&key=12345"))
+
+        assertEquals("1047462477", QqGroupLinks.sanitizeGroupNumber(" 1047462477 "))
+        assertNull(QqGroupLinks.sanitizeGroupNumber("abc"))
+        assertNull(QqGroupLinks.sanitizeGroupNumber("123"))
+    }
 }

@@ -7,6 +7,7 @@
     <string name="toast_download_failed">Impossible de démarrer le téléchargement</string>
     <string name="toast_storage_permission">Autorisation de stockage requise pour enregistrer des fichiers</string>
     <string name="toast_external_app_unavailable">Aucune application trouvée pour ouvrir ce lien</string>
+    <string name="toast_qq_jump_failed_copied">Impossible d\'ouvrir QQ. Numéro du groupe copié.</string>
     <string name="notification_channel_name">Rappels de cours</string>
     <string name="notification_daily_channel_name">Rappel des cours de demain</string>
 

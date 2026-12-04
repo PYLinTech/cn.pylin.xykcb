@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
@@ -61,6 +60,7 @@ import androidx.compose.ui.unit.sp
 import cn.pylin.xykcb.CourseNotificationManager
 import cn.pylin.xykcb.R
 import cn.pylin.xykcb.UpdateUiState
+import cn.pylin.xykcb.ui.components.AppDialog
 import cn.pylin.xykcb.ui.theme.AppIcons
 import kotlin.math.roundToInt
 
@@ -432,42 +432,40 @@ private fun WidgetManualGuideDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
 ) {
-    val context = LocalContext.current
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Icon(
-                    imageVector = AppIcons.Widgets,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(20.dp),
-                )
-                Text(
-                    text = context.getString(R.string.app_settings_widget_guide_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-        },
-        text = {
-            Column(
-                modifier = Modifier
-                    .heightIn(max = 380.dp)
-                    .verticalScroll(rememberScrollState()),
-            ) {
-                Text(
-                    text = context.getString(R.string.app_settings_widget_guide_message),
-                    style = MaterialTheme.typography.bodySmall,
-                    lineHeight = 20.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        },
-        confirmButton = {
+    AppDialog(onDismissRequest = onDismiss) {
+        val context = LocalContext.current
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(
+                imageVector = AppIcons.Widgets,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp),
+            )
+            Text(
+                text = context.getString(R.string.app_settings_widget_guide_title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+        Column(
+            modifier = Modifier
+                .heightIn(max = 380.dp)
+                .verticalScroll(rememberScrollState()),
+        ) {
+            Text(
+                text = context.getString(R.string.app_settings_widget_guide_message),
+                style = MaterialTheme.typography.bodySmall,
+                lineHeight = 20.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End,
+        ) {
             Button(
                 onClick = onConfirm,
                 shape = RoundedCornerShape(10.dp),
@@ -477,8 +475,8 @@ private fun WidgetManualGuideDialog(
                     fontWeight = FontWeight.SemiBold,
                 )
             }
-        },
-    )
+        }
+    }
 }
 
 @Composable
@@ -513,49 +511,46 @@ private fun DailyReminderTimeDialog(
     onDismiss: () -> Unit,
     onConfirm: (Int, Int) -> Unit,
 ) {
-    val context = LocalContext.current
     val pickerState = rememberTimePickerState(
         initialHour = initialHour,
         initialMinute = initialMinute,
         is24Hour = true,
     )
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = context.getString(R.string.app_settings_time_picker_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    text = context.getString(R.string.app_settings_time_picker_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        },
-        text = {
-            Box(
-                modifier = Modifier.fillMaxWidth(),
-                contentAlignment = Alignment.Center,
-            ) {
-                TimePicker(state = pickerState)
-            }
-        },
-        dismissButton = {
+    AppDialog(onDismissRequest = onDismiss) {
+        val context = LocalContext.current
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                text = context.getString(R.string.app_settings_time_picker_title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                text = context.getString(R.string.app_settings_time_picker_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center,
+        ) {
+            TimePicker(state = pickerState)
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             TextButton(onClick = onDismiss) {
                 Text(context.getString(R.string.app_settings_cancel))
             }
-        },
-        confirmButton = {
             Button(
                 onClick = { onConfirm(pickerState.hour, pickerState.minute) },
                 shape = RoundedCornerShape(10.dp),
             ) {
                 Text(context.getString(R.string.app_settings_done))
             }
-        },
-    )
+        }
+    }
 }

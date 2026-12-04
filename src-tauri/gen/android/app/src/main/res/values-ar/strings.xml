@@ -7,6 +7,7 @@
     <string name="toast_download_failed">تعذّر بدء التنزيل</string>
     <string name="toast_storage_permission">مطلوب إذن التخزين لحفظ الملفات</string>
     <string name="toast_external_app_unavailable">لم يتم العثور على تطبيق لفتح هذا الرابط</string>
+    <string name="toast_qq_jump_failed_copied">تعذّر فتح QQ. تم نسخ رقم المجموعة إلى الحافظة.</string>
     <string name="notification_channel_name">تذكير المحاضرات</string>
     <string name="notification_daily_channel_name">تذكير محاضرات الغد</string>
 

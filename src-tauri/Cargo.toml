@@ -1,6 +1,6 @@
 [package]
 name = "xykcb-app"
-version = "5.0.2"
+version = "5.0.0"
 description = "Xiaoyu Schedule Android app shell"
 edition = "2021"
 

@@ -1,7 +1,6 @@
 {
   "name": "xykcb-app",
   "private": true,
-  "version": "5.0.2",
   "scripts": {
     "tauri": "tauri"
   },

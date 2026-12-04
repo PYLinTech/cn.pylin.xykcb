@@ -7,6 +7,7 @@
     <string name="toast_download_failed">Unable to start download</string>
     <string name="toast_storage_permission">Storage permission is required to save files</string>
     <string name="toast_external_app_unavailable">No app found to open this link</string>
+    <string name="toast_qq_jump_failed_copied">Could not open QQ. Group number copied to clipboard.</string>
     <string name="notification_channel_name">Course Reminder</string>
     <string name="notification_daily_channel_name">Tomorrow\'s Course Reminder</string>
 

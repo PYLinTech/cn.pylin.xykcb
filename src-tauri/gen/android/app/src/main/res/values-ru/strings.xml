@@ -7,6 +7,7 @@
     <string name="toast_download_failed">Не удалось начать загрузку</string>
     <string name="toast_storage_permission">Для сохранения файлов требуется разрешение на доступ к хранилищу</string>
     <string name="toast_external_app_unavailable">Не найдено приложение для открытия ссылки</string>
+    <string name="toast_qq_jump_failed_copied">Не удалось открыть QQ. Номер группы скопирован.</string>
     <string name="notification_channel_name">Напоминания о парах</string>
     <string name="notification_daily_channel_name">Расписание на завтра</string>
 
