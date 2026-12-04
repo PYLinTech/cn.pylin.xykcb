@@ -1,0 +1,101 @@
+<resources>
+    <string name="app_name">小雨课程表</string>
+    <string name="shortcut_settings_short">APP 设置</string>
+    <string name="shortcut_settings_long">打开小雨课程表 APP 设置</string>
+    <string name="press_back_again_exit">再按一次返回将退出</string>
+    <string name="toast_saved_to_downloads">已保存到下载/XYKCB/%1$s</string>
+    <string name="toast_download_failed">无法开始下载</string>
+    <string name="toast_storage_permission">需要存储权限才能保存文件，请在系统设置中允许</string>
+    <string name="toast_external_app_unavailable">未找到可打开此链接的应用</string>
+    <string name="notification_channel_name">课程提醒</string>
+    <string name="notification_daily_channel_name">明日课程提醒</string>
+
+    <string name="widget_week_format">第%1$d周周%2$s</string>
+    <string name="widget_today_format">%1$s (今日)</string>
+    <string-array name="widget_weekdays">
+        <item>一</item>
+        <item>二</item>
+        <item>三</item>
+        <item>四</item>
+        <item>五</item>
+        <item>六</item>
+        <item>日</item>
+    </string-array>
+    <string name="widget_description">在桌面快速查看每日课程安排</string>
+    <string name="widget_preview_week">第1周周一</string>
+    <string name="widget_preview_date">12.4 (今日)</string>
+    <string name="widget_preview_course_1">高等数学</string>
+    <string name="widget_preview_loc_1">教学楼 301</string>
+    <string name="widget_preview_course_2">大学英语</string>
+    <string name="widget_preview_loc_2">综合楼 204</string>
+
+    <string name="load_failed_title">页面加载失败</string>
+    <string name="load_failed_hint">请检查网络连接后重试</string>
+    <string name="load_failed_offline_title">当前未连接到网络</string>
+    <string name="load_failed_offline_hint">请打开 Wi-Fi 或移动数据后重新加载</string>
+    <string name="load_failed_timeout_title">页面加载超时</string>
+    <string name="load_failed_timeout_hint">服务器响应较慢，请稍后重试</string>
+    <string name="load_failed_http_title">服务暂时不可用</string>
+    <string name="load_failed_http_hint">服务端返回了异常响应，请稍后重试</string>
+    <string name="load_failed_ssl_title">安全连接验证失败</string>
+    <string name="load_failed_ssl_hint">请检查系统时间或网络环境，避免使用不安全的代理</string>
+    <string name="load_failed_crash_title">渲染进程意外中止</string>
+    <string name="load_failed_crash_hint">点击下方按钮即可恢复页面显示</string>
+    <string name="load_retrying_title">正在重新加载…</string>
+    <string name="load_retrying_hint">正在重新连接 xykcb.pylin.cn</string>
+    <string name="action_reload">重新加载</string>
+    <string name="action_reloading">加载中…</string>
+    <string name="action_app_settings">APP 设置</string>
+
+    <string name="update_dialog_title">发现新版本</string>
+    <string name="update_force_badge">强制更新</string>
+    <string name="update_version_tag">v%1$s (%2$d)</string>
+    <string name="update_version_code_tag">构建 %1$d</string>
+    <string name="update_no_notes">本次更新暂无说明</string>
+    <string name="update_force_text">当前版本需要强制更新后才能继续使用</string>
+    <string name="update_now">立即更新</string>
+    <string name="update_continue">继续更新</string>
+    <string name="update_later">稍后更新</string>
+    <string name="update_ignore">忽略此版本</string>
+    <string name="update_pause">暂停下载</string>
+    <string name="update_retry">重试下载</string>
+    <string name="update_install">立即安装</string>
+    <string name="update_grant_install">去授权安装</string>
+    <string name="update_checking">正在检查更新…</string>
+    <string name="update_up_to_date">当前已是最新版本</string>
+    <string name="update_check_failed">检查更新失败，请稍后重试</string>
+    <string name="update_ignored_toast">已忽略此版本更新</string>
+    <string name="update_downloading">正在下载安装包…</string>
+    <string name="update_downloading_percent">正在下载… %1$d%%</string>
+    <string name="update_paused">下载已暂停，可随时继续</string>
+    <string name="update_verifying">正在校验安装包…</string>
+    <string name="update_install_ready">安装包已就绪，可直接安装</string>
+    <string name="update_permission_required">请先允许安装未知来源应用，授权后返回将自动继续</string>
+    <string name="update_download_failed">下载失败，请检查网络后重试</string>
+    <string name="update_checksum_failed">安装包校验失败，请重新下载</string>
+    <string name="update_invalid_apk">安装包签名或版本无效，请重新下载</string>
+    <string name="update_install_failed">无法调起系统安装器</string>
+
+    <string name="settings_title">APP 设置</string>
+    <string name="settings_no_system_page">无法打开对应系统设置页</string>
+    <string name="app_settings_course_reminder_title">课程提醒设置</string>
+    <string name="app_settings_course_reminder_summary_format">%1$s · 明日 %2$s</string>
+    <string name="app_settings_class_reminder_before">课前提醒时间</string>
+    <string name="app_settings_class_reminder_hint">调整课程开始前多久发送提醒。</string>
+    <string name="app_settings_class_reminder_minutes_format">提前%1$d分钟</string>
+    <string name="app_settings_class_reminder_at_start">上课时提醒</string>
+    <string name="app_settings_daily_reminder_time">明日课程的通知时间</string>
+    <string name="app_settings_daily_reminder_hint">每天在该时间发送明天课程的通知。</string>
+    <string name="app_settings_time_format">%1$02d:%2$02d</string>
+    <string name="app_settings_time_picker_title">选择明日课程的通知时间</string>
+    <string name="app_settings_time_picker_hint">设置每天发送明天课程通知的时间。</string>
+    <string name="app_settings_notification_disabled_hint">通知权限未开启，点击前往开启</string>
+    <string name="app_settings_add_widget">添加小组件</string>
+    <string name="app_settings_widget_guide_title">手动添加小组件</string>
+    <string name="app_settings_widget_guide_message">由于不同品牌系统逻辑不同，Android小组件通常被折叠在系统添加小组件页面的二级菜单中。请根据您的手机品牌，按以下路径尝试添加：\n\n• 小米 / 红米（澎湃 OS / MIUI）：桌面双指捏合（或长按空白处），点击底部「添加小部件」在推荐界面滑到底部点击「安卓小部件」，或是右上角搜索入口底部，找到本应用并长按拖移至桌面即可。\n• 华为（鸿蒙 HarmonyOS）：桌面双指捏合，点击底部「服务卡片」，滑到页面最底部点击「窗口小工具」，找到本应用并添加至桌面即可。\n• 荣耀（MagicOS）：桌面双指捏合，点击底部「桌面卡片」（或「窗口小工具」），滑到最底部点击「经典小工具」，找到本应用并添加至桌面即可。\n• OPPO / 一加 / 真我（ColorOS）：长按桌面空白处（或双指捏合），点击底部「卡片」（或「添加」），滑到页面最底部点击「插件」，找到本应用并添加至桌面即可。\n• vivo / iQOO（OriginOS）：长按桌面空白处，点击「原子组件」，滑到最底部点击「应用挂件」，找到本应用并添加至桌面即可。\n• 其他品牌或系统：长按桌面空白处，点击「小组件」（或「桌面挂件」），在列表中直接找到本应用并拖动至桌面即可。</string>
+    <string name="app_settings_got_it">我知道了</string>
+    <string name="app_settings_check_update">检查更新</string>
+    <string name="app_settings_checking_update">正在检查…</string>
+    <string name="app_settings_cancel">取消</string>
+    <string name="app_settings_done">完成</string>
+</resources>

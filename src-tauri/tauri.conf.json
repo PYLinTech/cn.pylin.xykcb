@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "XYKCB",
+  "version": "5.0.1",
+  "identifier": "cn.pylin.xykcb",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "小雨课程表",
+        "url": "https://xykcb.pylin.cn/"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "icon": [
+      "gen/android/app/src/main/res/mipmap-mdpi/ic_launcher.png"
+    ],
+    "android": {
+      "versionCode": 26120402,
+      "debugApplicationIdSuffix": ".debug"
+    }
+  }
+}

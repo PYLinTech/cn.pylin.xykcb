@@ -1,0 +1,101 @@
+<resources>
+    <string name="app_name">Horario Xiaoyu</string>
+    <string name="shortcut_settings_short">Ajustes de la app</string>
+    <string name="shortcut_settings_long">Abrir los ajustes de la app Xiaoyu</string>
+    <string name="press_back_again_exit">Pulsa atrás otra vez para salir</string>
+    <string name="toast_saved_to_downloads">Guardado en Descargas/XYKCB/%1$s</string>
+    <string name="toast_download_failed">No se pudo iniciar la descarga</string>
+    <string name="toast_storage_permission">Se requiere permiso de almacenamiento para guardar archivos</string>
+    <string name="toast_external_app_unavailable">No se encontró ninguna app para abrir este enlace</string>
+    <string name="notification_channel_name">Recordatorios de clase</string>
+    <string name="notification_daily_channel_name">Clases de mañana</string>
+
+    <string name="widget_week_format">Semana %1$d · %2$s</string>
+    <string name="widget_today_format">%1$s (Hoy)</string>
+    <string-array name="widget_weekdays">
+        <item>Lun</item>
+        <item>Mar</item>
+        <item>Mié</item>
+        <item>Jue</item>
+        <item>Vie</item>
+        <item>Sáb</item>
+        <item>Dom</item>
+    </string-array>
+    <string name="widget_description">Consulta tu horario diario desde la pantalla de inicio</string>
+    <string name="widget_preview_week">Semana 1 · Lun</string>
+    <string name="widget_preview_date">12.4 (Hoy)</string>
+    <string name="widget_preview_course_1">Cálculo</string>
+    <string name="widget_preview_loc_1">Aula 301</string>
+    <string name="widget_preview_course_2">Inglés</string>
+    <string name="widget_preview_loc_2">Edificio 204</string>
+
+    <string name="load_failed_title">Error al cargar la página</string>
+    <string name="load_failed_hint">Comprueba tu conexión de red y vuelve a intentarlo</string>
+    <string name="load_failed_offline_title">Sin conexión</string>
+    <string name="load_failed_offline_hint">Activa el Wi-Fi o los datos móviles y recarga</string>
+    <string name="load_failed_timeout_title">Tiempo de conexión agotado</string>
+    <string name="load_failed_timeout_hint">El servidor tardó demasiado en responder, inténtalo de nuevo</string>
+    <string name="load_failed_http_title">Servicio no disponible</string>
+    <string name="load_failed_http_hint">El servidor devolvió un error, inténtalo más tarde</string>
+    <string name="load_failed_ssl_title">Error de conexión segura</string>
+    <string name="load_failed_ssl_hint">Revisa la fecha y hora del sistema o la configuración de proxy</string>
+    <string name="load_failed_crash_title">El proceso de renderizado se detuvo</string>
+    <string name="load_failed_crash_hint">Toca abajo para restaurar la vista</string>
+    <string name="load_retrying_title">Recargando…</string>
+    <string name="load_retrying_hint">Reconectando con xykcb.pylin.cn</string>
+    <string name="action_reload">Recargar</string>
+    <string name="action_reloading">Cargando…</string>
+    <string name="action_app_settings">Ajustes de la app</string>
+
+    <string name="update_dialog_title">Nueva versión disponible</string>
+    <string name="update_force_badge">Obligatoria</string>
+    <string name="update_version_tag">v%1$s (%2$d)</string>
+    <string name="update_version_code_tag">Compilación %1$d</string>
+    <string name="update_no_notes">No hay notas de la versión.</string>
+    <string name="update_force_text">Esta actualización es obligatoria para seguir usando la aplicación.</string>
+    <string name="update_now">Actualizar ahora</string>
+    <string name="update_continue">Continuar</string>
+    <string name="update_later">Más tarde</string>
+    <string name="update_ignore">Omitir versión</string>
+    <string name="update_pause">Pausar</string>
+    <string name="update_retry">Reintentar</string>
+    <string name="update_install">Instalar</string>
+    <string name="update_grant_install">Permitir instalación</string>
+    <string name="update_checking">Buscando actualizaciones…</string>
+    <string name="update_up_to_date">Ya tienes la última versión</string>
+    <string name="update_check_failed">No se pudieron buscar actualizaciones</string>
+    <string name="update_ignored_toast">Versión omitida</string>
+    <string name="update_downloading">Descargando actualización…</string>
+    <string name="update_downloading_percent">Descargando… %1$d%%</string>
+    <string name="update_paused">Descarga en pausa</string>
+    <string name="update_verifying">Verificando paquete…</string>
+    <string name="update_install_ready">Paquete verificado y listo para instalar</string>
+    <string name="update_permission_required">Permite instalar apps desconocidas; al volver continuará automáticamente</string>
+    <string name="update_download_failed">Error en la descarga, vuelve a intentarlo</string>
+    <string name="update_checksum_failed">Error al verificar la suma de comprobación</string>
+    <string name="update_invalid_apk">APK o versión no válida</string>
+    <string name="update_install_failed">No se pudo abrir el instalador del sistema</string>
+
+    <string name="settings_title">Ajustes de la app</string>
+    <string name="settings_no_system_page">No se pudieron abrir los ajustes del sistema</string>
+    <string name="app_settings_course_reminder_title">Recordatorios de clase</string>
+    <string name="app_settings_course_reminder_summary_format">%1$s · Mañana %2$s</string>
+    <string name="app_settings_class_reminder_before">Aviso previo a la clase</string>
+    <string name="app_settings_class_reminder_hint">Elige con cuánta antelación se envía el recordatorio.</string>
+    <string name="app_settings_class_reminder_minutes_format">%1$d min antes</string>
+    <string name="app_settings_class_reminder_at_start">Al inicio de la clase</string>
+    <string name="app_settings_daily_reminder_time">Hora de notificación de clases de mañana</string>
+    <string name="app_settings_daily_reminder_hint">Enviar cada día a esta hora la notificación de las clases de mañana.</string>
+    <string name="app_settings_time_format">%1$02d:%2$02d</string>
+    <string name="app_settings_time_picker_title">Elegir hora de notificación</string>
+    <string name="app_settings_time_picker_hint">Define la hora diaria de notificación de las clases de mañana.</string>
+    <string name="app_settings_notification_disabled_hint">Permiso de notificaciones desactivado, toca para activar</string>
+    <string name="app_settings_add_widget">Añadir widget</string>
+    <string name="app_settings_widget_guide_title">Añadir widget manualmente</string>
+    <string name="app_settings_widget_guide_message">Debido a las diferencias entre marcas, los widgets de Android suelen estar en un submenú secundario al añadir widgets. Sigue los pasos según tu dispositivo:\n\n• Xiaomi / Redmi (HyperOS / MIUI): pellizca la pantalla de inicio (o mantén pulsado un espacio vacío), toca «Añadir widgets», desliza hasta abajo y toca «Widgets de Android» (o busca abajo en el buscador), luego arrastra esta app a la pantalla.\n• Huawei (HarmonyOS): pellizca la pantalla, toca «Tarjetas de servicio», desliza hasta el final y toca «Widgets clásicos» para añadir esta app.\n• Honor (MagicOS): pellizca la pantalla, toca «Tarjetas», desliza hasta el final y toca «Widgets clásicos» para añadir esta app.\n• OPPO / OnePlus / realme (ColorOS): mantén pulsado un espacio vacío, toca «Tarjetas» (o «Añadir»), desliza hasta el final y toca «Complementos» para añadir esta app.\n• vivo / iQOO (OriginOS): mantén pulsado un espacio vacío, toca «Componentes», desliza hasta el final y toca «Widgets de apps» para añadir esta app.\n• Otras marcas: mantén pulsado un espacio vacío en la pantalla de inicio, toca «Widgets» y arrastra esta app a la pantalla.</string>
+    <string name="app_settings_got_it">Entendido</string>
+    <string name="app_settings_check_update">Buscar actualizaciones</string>
+    <string name="app_settings_checking_update">Comprobando…</string>
+    <string name="app_settings_cancel">Cancelar</string>
+    <string name="app_settings_done">Listo</string>
+</resources>

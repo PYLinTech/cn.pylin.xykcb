@@ -1,0 +1,101 @@
+<resources>
+    <string name="app_name">Расписание Сяоюй</string>
+    <string name="shortcut_settings_short">Настройки</string>
+    <string name="shortcut_settings_long">Открыть настройки приложения Сяоюй</string>
+    <string name="press_back_again_exit">Нажмите «Назад» ещё раз для выхода</string>
+    <string name="toast_saved_to_downloads">Сохранено в Загрузки/XYKCB/%1$s</string>
+    <string name="toast_download_failed">Не удалось начать загрузку</string>
+    <string name="toast_storage_permission">Для сохранения файлов требуется разрешение на доступ к хранилищу</string>
+    <string name="toast_external_app_unavailable">Не найдено приложение для открытия ссылки</string>
+    <string name="notification_channel_name">Напоминания о парах</string>
+    <string name="notification_daily_channel_name">Расписание на завтра</string>
+
+    <string name="widget_week_format">Неделя %1$d · %2$s</string>
+    <string name="widget_today_format">%1$s (Сегодня)</string>
+    <string-array name="widget_weekdays">
+        <item>Пн</item>
+        <item>Вт</item>
+        <item>Ср</item>
+        <item>Чт</item>
+        <item>Пт</item>
+        <item>Сб</item>
+        <item>Вс</item>
+    </string-array>
+    <string name="widget_description">Просматривайте расписание на день прямо с главного экрана</string>
+    <string name="widget_preview_week">Неделя 1 · Пн</string>
+    <string name="widget_preview_date">12.4 (Сегодня)</string>
+    <string name="widget_preview_course_1">Высшая математика</string>
+    <string name="widget_preview_loc_1">Ауд. 301</string>
+    <string name="widget_preview_course_2">Английский язык</string>
+    <string name="widget_preview_loc_2">Корпус 204</string>
+
+    <string name="load_failed_title">Не удалось загрузить страницу</string>
+    <string name="load_failed_hint">Проверьте подключение к сети и повторите попытку</string>
+    <string name="load_failed_offline_title">Нет подключения к сети</string>
+    <string name="load_failed_offline_hint">Включите Wi-Fi или мобильные данные и обновите страницу</string>
+    <string name="load_failed_timeout_title">Время ожидания истекло</string>
+    <string name="load_failed_timeout_hint">Сервер не ответил вовремя, попробуйте ещё раз</string>
+    <string name="load_failed_http_title">Сервис временно недоступен</string>
+    <string name="load_failed_http_hint">Сервер вернул ошибку, повторите попытку позже</string>
+    <string name="load_failed_ssl_title">Ошибка защищённого соединения</string>
+    <string name="load_failed_ssl_hint">Проверьте системные дату/время или настройки прокси</string>
+    <string name="load_failed_crash_title">Сбой процесса отображения</string>
+    <string name="load_failed_crash_hint">Нажмите ниже, чтобы восстановить страницу</string>
+    <string name="load_retrying_title">Перезагрузка…</string>
+    <string name="load_retrying_hint">Повторное подключение к xykcb.pylin.cn</string>
+    <string name="action_reload">Обновить</string>
+    <string name="action_reloading">Загрузка…</string>
+    <string name="action_app_settings">Настройки приложения</string>
+
+    <string name="update_dialog_title">Доступно обновление</string>
+    <string name="update_force_badge">Обязательно</string>
+    <string name="update_version_tag">v%1$s (%2$d)</string>
+    <string name="update_version_code_tag">Сборка %1$d</string>
+    <string name="update_no_notes">Примечания к выпуску отсутствуют.</string>
+    <string name="update_force_text">Для продолжения работы необходимо установить это обновление.</string>
+    <string name="update_now">Обновить сейчас</string>
+    <string name="update_continue">Продолжить</string>
+    <string name="update_later">Позже</string>
+    <string name="update_ignore">Пропустить версию</string>
+    <string name="update_pause">Пауза</string>
+    <string name="update_retry">Повторить</string>
+    <string name="update_install">Установить</string>
+    <string name="update_grant_install">Разрешить установку</string>
+    <string name="update_checking">Проверка обновлений…</string>
+    <string name="update_up_to_date">Установлена актуальная версия</string>
+    <string name="update_check_failed">Не удалось проверить обновления</string>
+    <string name="update_ignored_toast">Версия пропущена</string>
+    <string name="update_downloading">Загрузка обновления…</string>
+    <string name="update_downloading_percent">Загрузка… %1$d%%</string>
+    <string name="update_paused">Загрузка приостановлена</string>
+    <string name="update_verifying">Проверка пакета…</string>
+    <string name="update_install_ready">Пакет проверен и готов к установке</string>
+    <string name="update_permission_required">Разрешите установку из неизвестных источников; возврат продолжит её автоматически</string>
+    <string name="update_download_failed">Ошибка загрузки, попробуйте ещё раз</string>
+    <string name="update_checksum_failed">Ошибка проверки контрольной суммы пакета</string>
+    <string name="update_invalid_apk">Недействительный APK или версия пакета</string>
+    <string name="update_install_failed">Не удалось открыть системный установщик</string>
+
+    <string name="settings_title">Настройки приложения</string>
+    <string name="settings_no_system_page">Не удалось открыть системные настройки</string>
+    <string name="app_settings_course_reminder_title">Напоминания о парах</string>
+    <string name="app_settings_course_reminder_summary_format">%1$s · Завтра %2$s</string>
+    <string name="app_settings_class_reminder_before">Напоминание до пары</string>
+    <string name="app_settings_class_reminder_hint">Выберите, за сколько минут до начала пары отправлять уведомление.</string>
+    <string name="app_settings_class_reminder_minutes_format">За %1$d мин</string>
+    <string name="app_settings_class_reminder_at_start">К началу пары</string>
+    <string name="app_settings_daily_reminder_time">Время уведомления о завтрашних парах</string>
+    <string name="app_settings_daily_reminder_hint">Ежедневно отправлять уведомление о расписании на завтра в это время.</string>
+    <string name="app_settings_time_format">%1$02d:%2$02d</string>
+    <string name="app_settings_time_picker_title">Выберите время уведомления</string>
+    <string name="app_settings_time_picker_hint">Задайте ежедневное время уведомления о парах на завтра.</string>
+    <string name="app_settings_notification_disabled_hint">Уведомления отключены, нажмите для включения</string>
+    <string name="app_settings_add_widget">Добавить виджет</string>
+    <string name="app_settings_widget_guide_title">Добавить виджет вручную</string>
+    <string name="app_settings_widget_guide_message">На разных оболочках Android классические виджеты часто скрыты во втором уровне меню выбора. Следуйте инструкции для вашего устройства:\n\n• Xiaomi / Redmi (HyperOS / MIUI): сведите два пальца на главном экране (или удерживайте пустое место), нажмите «Виджеты», пролистайте вниз и выберите «Виджеты Android» (или прокрутите вниз поиск), затем перетащите это приложение на рабочий стол.\n• Huawei (HarmonyOS): сведите два пальца на экране, нажмите «Сервисные карточки», пролистайте в самый низ и выберите «Классические виджеты», затем добавьте приложение.\n• Honor (MagicOS): сведите два пальца на экране, нажмите «Карточки», пролистайте вниз и выберите «Классические виджеты», затем добавьте приложение.\n• OPPO / OnePlus / realme (ColorOS): удерживайте пустое место (или сведите пальцы), нажмите «Карточки» (или «Добавить»), пролистайте вниз и выберите «Плагины», затем добавьте приложение.\n• vivo / iQOO (OriginOS): удерживайте пустое место, нажмите «Атомные компоненты», пролистайте вниз и выберите «Виджеты приложений», затем добавьте приложение.\n• Другие устройства: удерживайте пустое место на рабочем столе, откройте «Виджеты» и перетащите это приложение на экран.</string>
+    <string name="app_settings_got_it">Понятно</string>
+    <string name="app_settings_check_update">Проверить обновления</string>
+    <string name="app_settings_checking_update">Проверка…</string>
+    <string name="app_settings_cancel">Отмена</string>
+    <string name="app_settings_done">Готово</string>
+</resources>

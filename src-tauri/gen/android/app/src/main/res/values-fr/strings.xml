@@ -1,0 +1,101 @@
+<resources>
+    <string name="app_name">Emploi du temps Xiaoyu</string>
+    <string name="shortcut_settings_short">Paramètres de l\'app</string>
+    <string name="shortcut_settings_long">Ouvrir les paramètres de l\'application Xiaoyu</string>
+    <string name="press_back_again_exit">Appuyez encore une fois pour quitter</string>
+    <string name="toast_saved_to_downloads">Enregistré dans Téléchargements/XYKCB/%1$s</string>
+    <string name="toast_download_failed">Impossible de démarrer le téléchargement</string>
+    <string name="toast_storage_permission">Autorisation de stockage requise pour enregistrer des fichiers</string>
+    <string name="toast_external_app_unavailable">Aucune application trouvée pour ouvrir ce lien</string>
+    <string name="notification_channel_name">Rappels de cours</string>
+    <string name="notification_daily_channel_name">Rappel des cours de demain</string>
+
+    <string name="widget_week_format">Semaine %1$d · %2$s</string>
+    <string name="widget_today_format">%1$s (Aujourd\'hui)</string>
+    <string-array name="widget_weekdays">
+        <item>Lun</item>
+        <item>Mar</item>
+        <item>Mer</item>
+        <item>Jeu</item>
+        <item>Ven</item>
+        <item>Sam</item>
+        <item>Dim</item>
+    </string-array>
+    <string name="widget_description">Consultez vos cours du jour depuis l\'écran d\'accueil</string>
+    <string name="widget_preview_week">Semaine 1 · Lun</string>
+    <string name="widget_preview_date">12.4 (Aujourd\'hui)</string>
+    <string name="widget_preview_course_1">Mathématiques</string>
+    <string name="widget_preview_loc_1">Salle 301</string>
+    <string name="widget_preview_course_2">Anglais</string>
+    <string name="widget_preview_loc_2">Bâtiment 204</string>
+
+    <string name="load_failed_title">Échec du chargement de la page</string>
+    <string name="load_failed_hint">Vérifiez votre connexion réseau et réessayez</string>
+    <string name="load_failed_offline_title">Vous êtes hors ligne</string>
+    <string name="load_failed_offline_hint">Activez le Wi-Fi ou les données mobiles puis rechargez</string>
+    <string name="load_failed_timeout_title">Délai de connexion dépassé</string>
+    <string name="load_failed_timeout_hint">Le serveur a mis trop de temps à répondre, veuillez réessayer</string>
+    <string name="load_failed_http_title">Service temporairement indisponible</string>
+    <string name="load_failed_http_hint">Le serveur a renvoyé une erreur, veuillez réessayer plus tard</string>
+    <string name="load_failed_ssl_title">Échec de la connexion sécurisée</string>
+    <string name="load_failed_ssl_hint">Vérifiez la date/l\'heure du système ou les paramètres proxy</string>
+    <string name="load_failed_crash_title">Le processus de rendu s\'est arrêté</string>
+    <string name="load_failed_crash_hint">Touchez ci-dessous pour restaurer l\'affichage</string>
+    <string name="load_retrying_title">Rechargement…</string>
+    <string name="load_retrying_hint">Reconnexion à xykcb.pylin.cn</string>
+    <string name="action_reload">Recharger</string>
+    <string name="action_reloading">Chargement…</string>
+    <string name="action_app_settings">Paramètres de l\'app</string>
+
+    <string name="update_dialog_title">Nouvelle version disponible</string>
+    <string name="update_force_badge">Obligatoire</string>
+    <string name="update_version_tag">v%1$s (%2$d)</string>
+    <string name="update_version_code_tag">Compilation %1$d</string>
+    <string name="update_no_notes">Aucune note de version fournie.</string>
+    <string name="update_force_text">Cette mise à jour est requise pour continuer à utiliser l\'application.</string>
+    <string name="update_now">Mettre à jour</string>
+    <string name="update_continue">Reprendre</string>
+    <string name="update_later">Plus tard</string>
+    <string name="update_ignore">Ignorer cette version</string>
+    <string name="update_pause">Pause</string>
+    <string name="update_retry">Réessayer</string>
+    <string name="update_install">Installer</string>
+    <string name="update_grant_install">Autoriser l\'installation</string>
+    <string name="update_checking">Recherche de mises à jour…</string>
+    <string name="update_up_to_date">Vous utilisez déjà la dernière version</string>
+    <string name="update_check_failed">Échec de la recherche de mises à jour</string>
+    <string name="update_ignored_toast">Cette version a été ignorée</string>
+    <string name="update_downloading">Téléchargement de la mise à jour…</string>
+    <string name="update_downloading_percent">Téléchargement… %1$d%%</string>
+    <string name="update_paused">Téléchargement en pause</string>
+    <string name="update_verifying">Vérification du paquet…</string>
+    <string name="update_install_ready">Paquet vérifié et prêt à installer</string>
+    <string name="update_permission_required">Autorisez l\'installation de sources inconnues ; le retour reprend automatiquement</string>
+    <string name="update_download_failed">Échec du téléchargement, veuillez réessayer</string>
+    <string name="update_checksum_failed">Échec de la vérification de somme de contrôle</string>
+    <string name="update_invalid_apk">Paquet APK ou version invalide</string>
+    <string name="update_install_failed">Impossible d\'ouvrir l\'installateur système</string>
+
+    <string name="settings_title">Paramètres de l\'app</string>
+    <string name="settings_no_system_page">Impossible d\'ouvrir les paramètres système</string>
+    <string name="app_settings_course_reminder_title">Rappels de cours</string>
+    <string name="app_settings_course_reminder_summary_format">%1$s · Demain %2$s</string>
+    <string name="app_settings_class_reminder_before">Rappel avant le cours</string>
+    <string name="app_settings_class_reminder_hint">Choisissez combien de temps avant le début du cours envoyer le rappel.</string>
+    <string name="app_settings_class_reminder_minutes_format">%1$d min avant</string>
+    <string name="app_settings_class_reminder_at_start">À l\'heure du cours</string>
+    <string name="app_settings_daily_reminder_time">Heure de notification des cours de demain</string>
+    <string name="app_settings_daily_reminder_hint">Envoyer la notification des cours du lendemain chaque jour à cette heure.</string>
+    <string name="app_settings_time_format">%1$02d:%2$02d</string>
+    <string name="app_settings_time_picker_title">Choisir l\'heure de notification</string>
+    <string name="app_settings_time_picker_hint">Définissez l\'heure quotidienne de notification des cours de demain.</string>
+    <string name="app_settings_notification_disabled_hint">Notifications désactivées, appuyez pour activer</string>
+    <string name="app_settings_add_widget">Ajouter le widget</string>
+    <string name="app_settings_widget_guide_title">Ajouter le widget manuellement</string>
+    <string name="app_settings_widget_guide_message">Selon la marque de votre téléphone, les widgets Android se trouvent souvent dans un sous-menu du sélecteur de widgets. Suivez les étapes correspondant à votre appareil :\n\n• Xiaomi / Redmi (HyperOS / MIUI) : Pincez l\'écran d\'accueil (ou appuyez longuement sur une zone vide), touchez « Ajouter des widgets », faites défiler tout en bas et touchez « Widgets Android » (ou tout en bas de la recherche), puis faites glisser l\'application sur l\'écran.\n• Huawei (HarmonyOS) : Pincez l\'écran d\'accueil, touchez « Cartes de service », faites défiler tout en bas et touchez « Widgets classiques », puis ajoutez l\'application.\n• Honor (MagicOS) : Pincez l\'écran d\'accueil, touchez « Cartes », faites défiler tout en bas et touchez « Widgets classiques », puis ajoutez l\'application.\n• OPPO / OnePlus / realme (ColorOS) : Appuyez longuement sur l\'écran d\'accueil, touchez « Cartes » (ou « Ajouter »), faites défiler tout en bas et touchez « Extensions », puis ajoutez l\'application.\n• vivo / iQOO (OriginOS) : Appuyez longuement sur l\'écran d\'accueil, touchez « Composants », faites défiler tout en bas et touchez « Widgets d\'application », puis ajoutez l\'application.\n• Autres systèmes : Appuyez longuement sur l\'écran d\'accueil, touchez « Widgets », trouvez cette application et faites-la glisser sur l\'écran.</string>
+    <string name="app_settings_got_it">J\'ai compris</string>
+    <string name="app_settings_check_update">Rechercher des mises à jour</string>
+    <string name="app_settings_checking_update">Recherche…</string>
+    <string name="app_settings_cancel">Annuler</string>
+    <string name="app_settings_done">Terminé</string>
+</resources>

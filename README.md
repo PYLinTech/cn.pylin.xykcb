@@ -1,55 +1,42 @@
-# 小雨课程表
+# 小雨课程表 (Xiaoyu Schedule) Android v5
 
-一款提供查询课程信息、日程管理等的APP。
+基于 **Tauri 2 + Kotlin + Jetpack Compose (Material 3)** 构建的小雨课程表 Android 客户端，加载在线 Web 端 [https://xykcb.pylin.cn/](https://xykcb.pylin.cn/)，并提供原生系统适配、文件下载/导出兼容、断点续传自更新器及原生 APP 设置页。
 
-## 特点
+## 技术栈
 
-- **轻盈体验**：现代美观的界面UI，为用户带来舒适的视觉体验。
-- **广度兼容**：兼容各种设备屏幕，无论是宽屏还是窄屏的显示效果都很好。
-- **轻松使用**：操作简单，快捷高效，支持桌面小组件。
+- **外层容器**: Tauri 2
+- **Android 原生层**: Kotlin + Jetpack Compose + Material 3 + AndroidX WebKit（桌面小组件采用原生 `RemoteViews` XML 布局）
+- **Web 目标地址**: `https://xykcb.pylin.cn/`
+- **更新配置地址**: `https://api.pylin.cn/xykcb_config.json`
 
-## 官网
+## JS 桥接约定 (`window.XYKCBApp`)
 
-[https://www.pylin.cn/xykcb](https://www.pylin.cn/xykcb)
+WebView 启动时会自动注入 `window.XYKCBApp`（只读冻结对象）：
 
-## 分支管理
+- `window.XYKCBApp.isApp`: `true`
+- `window.XYKCBApp.platform`: `"android"`
+- `window.XYKCBApp.versionName`: 当前应用版本名
+- `window.XYKCBApp.versionCode`: 当前应用版本号
+- `window.XYKCBApp.packageName`: 应用包名 (`cn.pylin.xykcb`)
+- `window.XYKCBApp.openSettings()`: 打开原生 Jetpack Compose 设置页
+- `window.XYKCBApp.checkUpdate()`: 触发检查应用更新
+- `window.XYKCBApp.getAppInfo()`: 返回 `{ platform, versionName, versionCode, packageName }`
+- `window.XYKCBApp.syncAppearance(themeMode, brandHex, language)`: 同步主题、品牌色与语言到原生壳与小组件
+- `window.__xykcbHandleBack()`: 原生返回键优先交由 Web 端关闭弹窗/路由回退
+- `window.__xykcbShowExitHint(durationMs)`: 触发 Web 端“再按一次返回将退出”轻量提示
 
-主分支及测试分支由PYLinTech维护。
+## 构建与测试
 
-## 联系我们
+```bash
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export NDK_HOME="$HOME/Library/Android/sdk/ndk/27.2.12479018"
 
-如果你在使用过程中遇到任何问题，或有任何建议和反馈，可以通过以下方式联系我们：
+# 安装 CLI 依赖
+npm install
 
-- **小雨课程表交流群**：1047462477
-- **微信服务号**：沛雨霖科技
-- **邮箱**：[enquiries@pylin.cn](mailto:enquiries@pylin.cn)
+# 构建 Release APK (arm64 + armv7)
+npx tauri android build --apk --target aarch64 armv7
 
-
-
-
-
-# Xiaoyu Schedule
-
-An APP that provides query of course information, schedule management and so on.
-
-##  Characteristic 
-
-- **Lightweight Experience**：Modern and beautiful interface UI, bringing users a comfortable visual experience.
-- **Wide Range Compatibility**：Compatible with a variety of device screens, whether widescreen or narrow screen display effect is very good.
-- **Easy To Use**：Simple, fast and efficient operation, support desktop widgets.
-
-##  Official Website 
-
-[https://www.pylin.cn/xykcb](https://www.pylin.cn/xykcb)
-
-## Branch Management
-
-The master branch and beta branch are maintained by PYLinTech.
-
-## Contact Us
-
-If you encounter any problems in the use process, or have any suggestions and feedback, you can contact us through the following ways:
-
-- **QQ Group**：1047462477
-- **WeChat Service**：PYLinTech
-- **Email**：[enquiries@pylin.cn](mailto:enquiries@pylin.cn)
+# 运行 Android JVM 单元测试
+cd src-tauri/gen/android && ./gradlew testArm64DebugUnitTest -x rustBuildArm64Debug
+```

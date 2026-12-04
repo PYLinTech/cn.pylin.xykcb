@@ -1,0 +1,101 @@
+<resources>
+    <string name="app_name">جدول شياو يو</string>
+    <string name="shortcut_settings_short">إعدادات التطبيق</string>
+    <string name="shortcut_settings_long">فتح إعدادات تطبيق جدول شياو يو</string>
+    <string name="press_back_again_exit">اضغط رجوع مرة أخرى للخروج</string>
+    <string name="toast_saved_to_downloads">تم الحفظ في التنزيلات/XYKCB/%1$s</string>
+    <string name="toast_download_failed">تعذّر بدء التنزيل</string>
+    <string name="toast_storage_permission">مطلوب إذن التخزين لحفظ الملفات</string>
+    <string name="toast_external_app_unavailable">لم يتم العثور على تطبيق لفتح هذا الرابط</string>
+    <string name="notification_channel_name">تذكير المحاضرات</string>
+    <string name="notification_daily_channel_name">تذكير محاضرات الغد</string>
+
+    <string name="widget_week_format">الأسبوع %1$d · %2$s</string>
+    <string name="widget_today_format">%1$s (اليوم)</string>
+    <string-array name="widget_weekdays">
+        <item>الإثنين</item>
+        <item>الثلاثاء</item>
+        <item>الأربعاء</item>
+        <item>الخميس</item>
+        <item>الجمعة</item>
+        <item>السبت</item>
+        <item>الأحد</item>
+    </string-array>
+    <string name="widget_description">اعرض جدول المحاضرات اليومي على الشاشة الرئيسية</string>
+    <string name="widget_preview_week">الأسبوع 1 · الإثنين</string>
+    <string name="widget_preview_date">12.4 (اليوم)</string>
+    <string name="widget_preview_course_1">الرياضيات</string>
+    <string name="widget_preview_loc_1">قاعة 301</string>
+    <string name="widget_preview_course_2">اللغة الإنجليزية</string>
+    <string name="widget_preview_loc_2">مبنى 204</string>
+
+    <string name="load_failed_title">تعذّر تحميل الصفحة</string>
+    <string name="load_failed_hint">تحقق من اتصال الشبكة وأعد المحاولة</string>
+    <string name="load_failed_offline_title">أنت غير متصل بالإنترنت</string>
+    <string name="load_failed_offline_hint">شغّل Wi-Fi أو بيانات الجوال ثم أعد التحميل</string>
+    <string name="load_failed_timeout_title">انتهت مهلة الاتصال</string>
+    <string name="load_failed_timeout_hint">استغرق الخادم وقتاً طويلاً للاستجابة، يرجى إعادة المحاولة</string>
+    <string name="load_failed_http_title">الخدمة غير متاحة مؤقتاً</string>
+    <string name="load_failed_http_hint">أعاد الخادم استجابة خطأ، يرجى المحاولة لاحقاً</string>
+    <string name="load_failed_ssl_title">فشل الاتصال الآمن</string>
+    <string name="load_failed_ssl_hint">تحقق من تاريخ ووقت النظام أو إعدادات الوكيل</string>
+    <string name="load_failed_crash_title">توقف معالج العرض بشكل غير متوقع</string>
+    <string name="load_failed_crash_hint">اضغط أدناه لاستعادة عرض الجدول</string>
+    <string name="load_retrying_title">جارٍ إعادة التحميل…</string>
+    <string name="load_retrying_hint">جارٍ إعادة الاتصال بـ xykcb.pylin.cn</string>
+    <string name="action_reload">إعادة التحميل</string>
+    <string name="action_reloading">جارٍ التحميل…</string>
+    <string name="action_app_settings">إعدادات التطبيق</string>
+
+    <string name="update_dialog_title">يتوفر تحديث جديد</string>
+    <string name="update_force_badge">إلزامي</string>
+    <string name="update_version_tag">v%1$s (%2$d)</string>
+    <string name="update_version_code_tag">البناء %1$d</string>
+    <string name="update_no_notes">لا توجد ملاحظات لهذا الإصدار.</string>
+    <string name="update_force_text">هذا التحديث إلزامي لمواصلة استخدام التطبيق.</string>
+    <string name="update_now">تحديث الآن</string>
+    <string name="update_continue">استئناف</string>
+    <string name="update_later">لاحقاً</string>
+    <string name="update_ignore">تجاهل الإصدار</string>
+    <string name="update_pause">إيقاف مؤقت</string>
+    <string name="update_retry">إعادة المحاولة</string>
+    <string name="update_install">تثبيت</string>
+    <string name="update_grant_install">السماح بالتثبيت</string>
+    <string name="update_checking">جارٍ التحقق من التحديثات…</string>
+    <string name="update_up_to_date">تطبيقك محدث بالفعل</string>
+    <string name="update_check_failed">تعذّر التحقق من التحديثات</string>
+    <string name="update_ignored_toast">تم تجاهل هذا الإصدار</string>
+    <string name="update_downloading">جارٍ تنزيل التحديث…</string>
+    <string name="update_downloading_percent">جارٍ التنزيل… %1$d%%</string>
+    <string name="update_paused">تم إيقاف التنزيل مؤقتاً</string>
+    <string name="update_verifying">جارٍ التحقق من الحزمة…</string>
+    <string name="update_install_ready">تم التحقق من الحزمة وهي جاهزة للتثبيت</string>
+    <string name="update_permission_required">اسمح بتثبيت التطبيقات من مصادر غير معروفة؛ عند العودة سيُستأنف التثبيت تلقائياً</string>
+    <string name="update_download_failed">فشل التنزيل، يرجى إعادة المحاولة</string>
+    <string name="update_checksum_failed">فشل التحقق من سلامة الحزمة</string>
+    <string name="update_invalid_apk">ملف APK أو رقم إصدار غير صالح</string>
+    <string name="update_install_failed">تعذّر فتح مثبّت النظام</string>
+
+    <string name="settings_title">إعدادات التطبيق</string>
+    <string name="settings_no_system_page">تعذّر فتح صفحة إعدادات النظام</string>
+    <string name="app_settings_course_reminder_title">تذكير المحاضرات</string>
+    <string name="app_settings_course_reminder_summary_format">%1$s · الغد %2$s</string>
+    <string name="app_settings_class_reminder_before">التنبيه قبل المحاضرة</string>
+    <string name="app_settings_class_reminder_hint">اختر متى يتم إرسال الإشعار قبل بدء المحاضرة.</string>
+    <string name="app_settings_class_reminder_minutes_format">قبل بـ %1$d د</string>
+    <string name="app_settings_class_reminder_at_start">عند بدء المحاضرة</string>
+    <string name="app_settings_daily_reminder_time">وقت إشعار محاضرات الغد</string>
+    <string name="app_settings_daily_reminder_hint">إرسال إشعار بمحاضرات الغد يومياً في هذا الوقت.</string>
+    <string name="app_settings_time_format">%1$02d:%2$02d</string>
+    <string name="app_settings_time_picker_title">اختر وقت إشعار الغد</string>
+    <string name="app_settings_time_picker_hint">حدّد وقت الإشعار اليومي لمحاضرات الغد.</string>
+    <string name="app_settings_notification_disabled_hint">إذن الإشعارات غير مفعّل، اضغط للتفعيل</string>
+    <string name="app_settings_add_widget">إضافة أداة مصغّرة</string>
+    <string name="app_settings_widget_guide_title">إضافة الأداة يدوياً</string>
+    <string name="app_settings_widget_guide_message">نظراً لاختلاف أنظمة الشركات المصنّعة، غالباً ما تكون أدوات Android مخفية داخل قائمة فرعية عند إضافة الأدوات. اتبع المسار المناسب لجهازك:\n\n• Xiaomi / Redmi (HyperOS / MIUI): قرّب إصبعيك على الشاشة الرئيسية (أو اضغط مطوّلاً على مساحة فارغة)، اضغط «إضافة أدوات»، ثم مرّر للأسفل واضغط «أدوات Android» (أو في أسفل صفحة البحث)، واسحب التطبيق إلى الشاشة الرئيسية.\n• Huawei (HarmonyOS): قرّب إصبعيك على الشاشة، اضغط «بطاقات الخدمة»، مرّر للأسفل واضغط «الأدوات الكلاسيكية» وأضف التطبيق.\n• Honor (MagicOS): قرّب إصبعيك على الشاشة، اضغط «البطاقات»، مرّر للأسفل واضغط «الأدوات الكلاسيكية» وأضف التطبيق.\n• OPPO / OnePlus / realme (ColorOS): اضغط مطوّلاً على مساحة فارغة، اضغط «البطاقات» (أو «إضافة»)، مرّر للأسفل واضغط «الإضافات» وأضف التطبيق.\n• vivo / iQOO (OriginOS): اضغط مطوّلاً على مساحة فارغة، اضغط «المكوّنات»، مرّر للأسفل واضغط «أدوات التطبيقات» وأضف التطبيق.\n• الأنظمة الأخرى: اضغط مطوّلاً على الشاشة الرئيسية، اضغط «الأدوات المصغّرة» ثم ابحث عن التطبيق واسحبه إلى الشاشة.</string>
+    <string name="app_settings_got_it">حسناً، فهمت</string>
+    <string name="app_settings_check_update">التحقق من التحديثات</string>
+    <string name="app_settings_checking_update">جارٍ التحقق…</string>
+    <string name="app_settings_cancel">إلغاء</string>
+    <string name="app_settings_done">تم</string>
+</resources>

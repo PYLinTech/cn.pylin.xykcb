@@ -1,0 +1,101 @@
+<resources>
+    <string name="app_name">Xiaoyu Schedule</string>
+    <string name="shortcut_settings_short">App Settings</string>
+    <string name="shortcut_settings_long">Open Xiaoyu Schedule App Settings</string>
+    <string name="press_back_again_exit">Press back again to exit</string>
+    <string name="toast_saved_to_downloads">Saved to Downloads/XYKCB/%1$s</string>
+    <string name="toast_download_failed">Unable to start download</string>
+    <string name="toast_storage_permission">Storage permission is required to save files</string>
+    <string name="toast_external_app_unavailable">No app found to open this link</string>
+    <string name="notification_channel_name">Course Reminder</string>
+    <string name="notification_daily_channel_name">Tomorrow\'s Course Reminder</string>
+
+    <string name="widget_week_format">Week %1$d · %2$s</string>
+    <string name="widget_today_format">%1$s (Today)</string>
+    <string-array name="widget_weekdays">
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+        <item>Sat</item>
+        <item>Sun</item>
+    </string-array>
+    <string name="widget_description">View your daily class schedule on your home screen</string>
+    <string name="widget_preview_week">Week 1 · Mon</string>
+    <string name="widget_preview_date">12.4 (Today)</string>
+    <string name="widget_preview_course_1">Calculus</string>
+    <string name="widget_preview_loc_1">Room 301</string>
+    <string name="widget_preview_course_2">College English</string>
+    <string name="widget_preview_loc_2">Hall 204</string>
+
+    <string name="load_failed_title">Failed to load page</string>
+    <string name="load_failed_hint">Please check your network connection and retry</string>
+    <string name="load_failed_offline_title">You are offline</string>
+    <string name="load_failed_offline_hint">Turn on Wi-Fi or mobile data and try reloading</string>
+    <string name="load_failed_timeout_title">Connection timed out</string>
+    <string name="load_failed_timeout_hint">The server took too long to respond, please retry</string>
+    <string name="load_failed_http_title">Service unavailable</string>
+    <string name="load_failed_http_hint">The server returned an error response, please retry later</string>
+    <string name="load_failed_ssl_title">Secure connection failed</string>
+    <string name="load_failed_ssl_hint">Check system date/time or network proxy settings</string>
+    <string name="load_failed_crash_title">Renderer process stopped</string>
+    <string name="load_failed_crash_hint">Tap below to restore the schedule view</string>
+    <string name="load_retrying_title">Reloading…</string>
+    <string name="load_retrying_hint">Reconnecting to xykcb.pylin.cn</string>
+    <string name="action_reload">Reload</string>
+    <string name="action_reloading">Loading…</string>
+    <string name="action_app_settings">App Settings</string>
+
+    <string name="update_dialog_title">Update Available</string>
+    <string name="update_force_badge">Required</string>
+    <string name="update_version_tag">v%1$s (%2$d)</string>
+    <string name="update_version_code_tag">Build %1$d</string>
+    <string name="update_no_notes">No release notes provided.</string>
+    <string name="update_force_text">This update is required to continue using the app.</string>
+    <string name="update_now">Update Now</string>
+    <string name="update_continue">Resume</string>
+    <string name="update_later">Later</string>
+    <string name="update_ignore">Ignore Version</string>
+    <string name="update_pause">Pause</string>
+    <string name="update_retry">Retry</string>
+    <string name="update_install">Install</string>
+    <string name="update_grant_install">Allow Install</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_up_to_date">You are up to date</string>
+    <string name="update_check_failed">Failed to check for updates</string>
+    <string name="update_ignored_toast">Ignored this version</string>
+    <string name="update_downloading">Downloading update…</string>
+    <string name="update_downloading_percent">Downloading… %1$d%%</string>
+    <string name="update_paused">Download paused</string>
+    <string name="update_verifying">Verifying package…</string>
+    <string name="update_install_ready">Package verified and ready to install</string>
+    <string name="update_permission_required">Allow installing unknown apps; returning resumes automatically</string>
+    <string name="update_download_failed">Download failed, please retry</string>
+    <string name="update_checksum_failed">Package checksum verification failed</string>
+    <string name="update_invalid_apk">Invalid APK package or version</string>
+    <string name="update_install_failed">Unable to open package installer</string>
+
+    <string name="settings_title">App Settings</string>
+    <string name="settings_no_system_page">Unable to open system settings</string>
+    <string name="app_settings_course_reminder_title">Course Reminder Settings</string>
+    <string name="app_settings_course_reminder_summary_format">%1$s · Tomorrow %2$s</string>
+    <string name="app_settings_class_reminder_before">Before-class reminder</string>
+    <string name="app_settings_class_reminder_hint">Choose how long before class the reminder is sent.</string>
+    <string name="app_settings_class_reminder_minutes_format">%1$d min before</string>
+    <string name="app_settings_class_reminder_at_start">At class time</string>
+    <string name="app_settings_daily_reminder_time">Tomorrow\'s course notification time</string>
+    <string name="app_settings_daily_reminder_hint">Send tomorrow\'s course notification at this time every day.</string>
+    <string name="app_settings_time_format">%1$02d:%2$02d</string>
+    <string name="app_settings_time_picker_title">Choose tomorrow\'s notification time</string>
+    <string name="app_settings_time_picker_hint">Set when to send tomorrow\'s course notification each day.</string>
+    <string name="app_settings_notification_disabled_hint">Notification permission disabled, tap to enable</string>
+    <string name="app_settings_add_widget">Add Widget</string>
+    <string name="app_settings_widget_guide_title">Add Widget Manually</string>
+    <string name="app_settings_widget_guide_message">Due to differences across phone brands, Android widgets are often nested in a secondary menu on your launcher\'s widget picker. Follow the steps for your device:\n\n• Xiaomi / Redmi (HyperOS / MIUI): Pinch inward on the home screen (or long-press empty space), tap \"Add widgets\" at the bottom, scroll to the bottom of the recommendations (or the bottom of the top-right search) and tap \"Android widgets\", then find this app and drag it to your home screen.\n• Huawei (HarmonyOS): Pinch inward on the home screen, tap \"Service widgets\", scroll to the very bottom and tap \"Classic widgets\", then find this app and add it.\n• Honor (MagicOS): Pinch inward on the home screen, tap \"Cards\" (or \"Widgets\"), scroll to the bottom and tap \"Classic widgets\", then find this app and add it.\n• OPPO / OnePlus / realme (ColorOS): Long-press empty space (or pinch inward), tap \"Cards\" (or \"Add\"), scroll to the bottom and tap \"Plugins\" / \"Widgets\", then find this app and add it.\n• vivo / iQOO (OriginOS): Long-press empty space, tap \"Atomic components\", scroll to the bottom and tap \"App widgets\", then find this app and add it.\n• Other devices: Long-press empty space on the home screen, tap \"Widgets\", find this app in the list and drag it to your home screen.</string>
+    <string name="app_settings_got_it">Got it</string>
+    <string name="app_settings_check_update">Check for Updates</string>
+    <string name="app_settings_checking_update">Checking…</string>
+    <string name="app_settings_cancel">Cancel</string>
+    <string name="app_settings_done">Done</string>
+</resources>

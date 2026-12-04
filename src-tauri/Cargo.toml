@@ -1,0 +1,22 @@
+[package]
+name = "xykcb-app"
+version = "5.0.1"
+description = "Xiaoyu Schedule Android app shell"
+edition = "2021"
+
+[lib]
+name = "xykcb_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", default-features = false, features = ["wry"] }
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
