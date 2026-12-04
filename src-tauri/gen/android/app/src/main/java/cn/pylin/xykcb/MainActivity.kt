@@ -193,6 +193,8 @@ class MainActivity : TauriActivity() {
             if (isFinishing || isDestroyed || this.webView !== webView) return@post
             errorHandler.install()
             chrome.install()
+            attachComposeOverlay(errorHandler)
+            ViewCompat.requestApplyInsets(webView)
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
@@ -225,8 +227,6 @@ class MainActivity : TauriActivity() {
             }
         }
         ViewCompat.requestApplyInsets(webView)
-
-        attachComposeOverlay(errorHandler)
     }
 
     override fun onResume() {

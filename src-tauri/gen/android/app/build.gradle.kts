@@ -36,7 +36,7 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
-        versionName = tauriProperties.getProperty("tauri.android.versionName", "5.0.1")
+        versionName = tauriProperties.getProperty("tauri.android.versionName", "5.0.2")
         buildConfigField("String", "APP_URL", "\"https://xykcb.pylin.cn/\"")
         buildConfigField("String", "UPDATE_API_URL", "\"https://api.pylin.cn/xykcb_config.json\"")
         ndk {

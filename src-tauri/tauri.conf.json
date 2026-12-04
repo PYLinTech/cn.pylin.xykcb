@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "XYKCB",
-  "version": "5.0.1",
+  "version": "5.0.2",
   "identifier": "cn.pylin.xykcb",
   "build": {
     "frontendDist": "../src"
@@ -25,7 +25,7 @@
       "gen/android/app/src/main/res/mipmap-mdpi/ic_launcher.png"
     ],
     "android": {
-      "versionCode": 26120402,
+      "versionCode": 26120403,
       "debugApplicationIdSuffix": ".debug"
     }
   }

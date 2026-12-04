@@ -3999,7 +3999,7 @@ dependencies = [
 
 [[package]]
 name = "xykcb-app"
-version = "5.0.1"
+version = "5.0.2"
 dependencies = [
  "tauri",
  "tauri-build",
